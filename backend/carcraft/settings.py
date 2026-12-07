@@ -120,7 +120,8 @@ DATABASES = {
             'DATABASE_URL',
             'postgresql://postgres:root@127.0.0.1:5432/carcraft_db'
         ),
-        conn_max_age=600
+        conn_max_age=600,
+        ssl_require=os.environ.get('DATABASE_URL') is not None
     )
 }
 
